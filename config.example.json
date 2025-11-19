@@ -1,0 +1,31 @@
+{
+  "server": {
+    "host": "localhost",
+    "port": 8765,
+    "protocol": "ws"
+  },
+  "session": {
+    "defaultTurnStrategy": "round-robin",
+    "defaultInterruptThreshold": 0.7,
+    "defaultMaxTurnDuration": 300000,
+    "defaultContextWindowSize": 50
+  },
+  "interrupt": {
+    "enabled": true,
+    "factors": {
+      "errorCorrection": 0.4,
+      "criticalInfo": 0.3,
+      "logicalContradiction": 0.2,
+      "clarification": 0.1
+    }
+  },
+  "storage": {
+    "storage_type": "sqlite",
+    "path": "./data/dialogue.db",
+    "exportFormat": "markdown"
+  },
+  "logging": {
+    "level": "info",
+    "file": "./logs/server.log"
+  }
+}

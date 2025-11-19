@@ -37,6 +37,10 @@
 - [ ] 所有测试通过
 
 - [ ] 1. 项目初始化和基础设施
+
+
+
+
   - 创建 Python 项目结构（src layout）
   - 配置 pyproject.toml 和依赖管理（poetry）
   - 设置开发环境：
