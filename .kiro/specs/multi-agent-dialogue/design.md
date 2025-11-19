@@ -1,8 +1,24 @@
 # 设计文档
 
+## 项目信息
+
+- **项目名称**：Multi-Agent Dialogue System（多智能体对话系统）
+- **仓库地址**：https://github.com/aimasteracc/multi-agent-dialogue
+- **作者**：aimasteracc <aimasteracc@gmail.com>
+- **许可证**：MIT License
+- **Python 版本**：3.10+
+- **开发方法**：测试驱动开发（TDD）+ 黄金主控测试
+
 ## 概述
 
 多智能体对话系统是一个基于 MCP（Model Context Protocol）的实时通信平台，允许不同 IDE 中的 AI 助手进行结构化对话。系统采用客户端-服务器架构，MCP 服务器作为中央协调器，管理智能体注册、会话生命周期、消息路由和智能打断机制。
+
+### 项目目标
+
+1. **技术创新**：首个支持多 IDE AI 助手实时对话的开源平台
+2. **社区影响**：成为 AI 辅助开发领域的标准工具
+3. **开源生态**：建立活跃的开发者社区和插件生态系统
+4. **可持续发展**：通过 GitHub Sponsors 获得项目经费支持
 
 ### 核心设计目标
 

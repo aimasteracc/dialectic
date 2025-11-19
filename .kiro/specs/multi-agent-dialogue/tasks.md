@@ -52,7 +52,12 @@
   - 创建基础配置文件和日志系统（structlog）
   - 创建测试基线目录结构
   - 创建 .gitignore 和 .editorconfig
+  - 配置 Git：
+    - 设置 commit 规范（Conventional Commits）
+    - 配置 commitlint
+    - 设置作者信息（aimasteracc <aimasteracc@gmail.com>）
   - 设置 CI/CD 配置（GitHub Actions）运行所有检查
+  - 创建初始 Git 仓库并推送到 GitHub（github.com/aimasteracc/multi-agent-dialogue）
   - _需求：9.1_
 
 - [ ] 2. 数据模型和数据库层（TDD）
@@ -519,9 +524,31 @@
   - 编写插件单元测试
   - _需求：9.4_
 
-- [ ] 22. 文档编写
-  - 编写 README.md（项目介绍、安装、快速开始）
-  - 编写 API 文档（使用 Sphinx 或 MkDocs）
+- [ ] 22. 多语言文档编写
+  - 创建文档结构：
+    - README.md（中文主版本）
+    - README.en.md（英文版本）
+    - README.ja.md（日文版本）
+  - 在 README.md 顶部添加语言切换链接
+  - 添加项目徽章（badges）：
+    - 版本号（PyPI）
+    - 代码覆盖率（Codecov）
+    - GitHub Stars
+    - License（MIT）
+    - Python 版本
+    - 构建状态（CI/CD）
+  - 编写 README 内容（中文）：
+    - 项目介绍和特点
+    - 快速开始
+    - 安装指南
+    - 使用示例
+    - 架构说明
+    - 贡献指南
+    - 许可证
+  - 翻译 README 到英文和日文
+  - 编写 CHANGELOG.md（中文）
+  - 编写 CONTRIBUTING.md（英文，包含 commit 规范）
+  - 编写 API 文档（使用 MkDocs，支持多语言）
   - 编写配置文档
   - 创建使用示例和教程
   - 编写插件开发指南
@@ -546,13 +573,35 @@
   - 建立性能基线作为黄金主控
   - _需求：5.4_
 
-- [ ] 25. 部署准备
+- [ ] 25. 开源项目准备和部署
+  - 创建 LICENSE 文件（MIT License）
+  - 配置 GitHub 仓库：
+    - 设置仓库描述和主题标签
+    - 配置 GitHub Actions
+    - 启用 Issues 和 Discussions
+    - 创建 Issue 模板和 PR 模板
+  - 配置代码覆盖率报告：
+    - 集成 Codecov
+    - 在 README 中显示覆盖率徽章
+  - 配置 PyPI 发布：
+    - 创建 pyproject.toml 发布配置
+    - 配置自动发布到 PyPI
   - 创建 Dockerfile 和 docker-compose.yml
-  - 编写部署文档
+  - 编写部署文档（中文）
   - 创建启动脚本
   - 配置日志和监控（Prometheus + Grafana 可选）
   - 准备生产环境配置示例
-  - 创建 CI/CD 配置（GitHub Actions）
+  - 创建 CI/CD 配置（GitHub Actions）：
+    - 运行测试
+    - 代码质量检查
+    - 生成覆盖率报告
+    - 自动发布
+  - 创建 GitHub Sponsors 配置（用于项目经费支持）
+  - 创建 FUNDING.yml
+  - 准备项目宣传材料：
+    - 项目 Logo
+    - 演示视频或 GIF
+    - 使用案例
   - _需求：所有需求_
 
 - [ ] 26. 代码质量最终审查
