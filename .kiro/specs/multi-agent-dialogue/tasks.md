@@ -3,13 +3,56 @@
 ## 说明
 本实现计划采用测试驱动开发（TDD）方法，所有功能实现前先编写测试。同时建立黄金主控（Golden Master）测试基线，确保每次版本迭代不会破坏原有功能。
 
+## 代码质量要求
+
+### 设计原则（必须遵守）
+1. **SOLID 原则**
+   - 单一职责原则（SRP）：每个类只负责一个功能
+   - 开闭原则（OCP）：对扩展开放，对修改关闭
+   - 里氏替换原则（LSP）：子类可以替换父类
+   - 接口隔离原则（ISP）：接口应该小而专注
+   - 依赖倒置原则（DIP）：依赖抽象而非具体实现
+
+2. **DRY 原则**：不要重复代码，提取公共逻辑
+
+3. **KISS 原则**：保持简单，避免过度设计
+
+4. **YAGNI 原则**：只实现当前需要的功能
+
+### 代码质量检查（零容忍）
+1. **类型检查**：所有代码必须通过 mypy --strict 检查，无任何错误
+2. **代码格式**：使用 black 格式化，使用 ruff 进行 lint 检查
+3. **类型注解**：所有函数必须有完整的类型注解（参数和返回值）
+4. **文档字符串**：所有公共类和函数必须有 docstring（Google 风格）
+5. **技术债务**：不允许遗留 TODO、FIXME、HACK 等标记进入主分支
+
+### 每个任务的质量检查清单
+- [ ] 所有函数都有类型注解
+- [ ] 通过 mypy --strict 检查（零错误）
+- [ ] 通过 ruff 检查（零警告）
+- [ ] 代码已用 black 格式化
+- [ ] 所有公共 API 都有 docstring
+- [ ] 没有技术债务标记
+- [ ] 测试覆盖率达标
+- [ ] 所有测试通过
+
 - [ ] 1. 项目初始化和基础设施
-  - 创建 Python 项目结构
+  - 创建 Python 项目结构（src layout）
   - 配置 pyproject.toml 和依赖管理（poetry）
-  - 设置开发环境（pytest、pytest-asyncio、hypothesis、black、mypy、ruff）
-  - 配置 pytest-snapshot 用于黄金主控测试
+  - 设置开发环境：
+    - pytest、pytest-asyncio、pytest-cov（测试）
+    - hypothesis（属性测试）
+    - pytest-snapshot（黄金主控测试）
+    - black（代码格式化）
+    - mypy（类型检查，strict 模式）
+    - ruff（快速 linter）
+  - 配置 pre-commit hooks（自动运行 black、mypy、ruff）
+  - 配置 mypy.ini（启用 strict 模式）
+  - 配置 ruff.toml（严格规则）
   - 创建基础配置文件和日志系统（structlog）
   - 创建测试基线目录结构
+  - 创建 .gitignore 和 .editorconfig
+  - 设置 CI/CD 配置（GitHub Actions）运行所有检查
   - _需求：9.1_
 
 - [ ] 2. 数据模型和数据库层（TDD）
@@ -32,9 +75,14 @@
 
 - [ ] 2.5 实现数据模型
   - 实现 pydantic 数据模型（ClientInfo、Session、Message、Turn 等）
+  - 所有模型字段必须有类型注解
+  - 添加字段验证器（pydantic validators）
   - 创建 SQLAlchemy ORM 模型
-  - 实现数据库迁移脚本
+  - 实现数据库迁移脚本（使用 Alembic）
   - 实现 StateStore 类的基础功能
+  - 遵循单一职责原则：每个模型只负责自己的数据
+  - 添加完整的 docstring
+  - 确保通过 mypy --strict 检查
   - 确保所有测试通过
   - _需求：1.1, 2.1, 5.3, 7.4_
 
@@ -507,10 +555,23 @@
   - 创建 CI/CD 配置（GitHub Actions）
   - _需求：所有需求_
 
-- [ ] 26. 最终验收
+- [ ] 26. 代码质量最终审查
+  - 运行 mypy --strict 检查整个代码库（必须零错误）
+  - 运行 ruff 检查整个代码库（必须零警告）
+  - 验证所有代码已用 black 格式化
+  - 检查所有公共 API 都有 docstring
+  - 搜索并清理所有技术债务标记（TODO、FIXME、HACK）
+  - 验证代码遵循 SOLID 原则
+  - 代码审查：检查是否有重复代码（DRY）
+  - 代码审查：检查是否有过度设计（KISS、YAGNI）
+  - 生成类型覆盖率报告（mypy --html-report）
+  - _需求：所有需求_
+
+- [ ] 27. 最终验收
   - 验证所有 48 个正确性属性都有对应的测试
   - 验证所有黄金主控测试基线已建立
   - 运行完整测试套件
   - 生成测试覆盖率报告（目标 >80%）
   - 确认所有文档完整
+  - 确认代码质量检查全部通过
   - 准备发布

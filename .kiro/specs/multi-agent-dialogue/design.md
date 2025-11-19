@@ -18,11 +18,49 @@
 - **MCP 框架**：FastMCP（Python MCP 实现）
 - **异步框架**：asyncio + aiohttp
 - **数据库**：SQLite（开发）/ PostgreSQL（生产可选）
-- **ORM**：SQLAlchemy
+- **ORM**：SQLAlchemy + Alembic（迁移）
 - **属性测试**：Hypothesis
-- **单元测试**：pytest
+- **单元测试**：pytest + pytest-asyncio + pytest-cov
+- **黄金主控测试**：pytest-snapshot
 - **配置管理**：pydantic
 - **日志**：structlog
+- **代码质量**：
+  - black（代码格式化）
+  - mypy（类型检查，strict 模式）
+  - ruff（快速 linter）
+  - pre-commit（自动化检查）
+
+### 代码质量标准
+
+本项目遵循严格的代码质量标准，确保代码的可维护性和可靠性：
+
+1. **类型安全**
+   - 所有函数必须有完整的类型注解
+   - 必须通过 mypy --strict 检查（零错误）
+   - 使用 Protocol 和 ABC 定义接口
+
+2. **设计原则**
+   - SOLID 原则：单一职责、开闭、里氏替换、接口隔离、依赖倒置
+   - DRY：不重复代码
+   - KISS：保持简单
+   - YAGNI：只实现需要的功能
+
+3. **代码风格**
+   - 使用 black 格式化（行长度 100）
+   - 使用 ruff 进行 lint 检查
+   - 遵循 PEP 8 和 PEP 484（类型注解）
+   - 使用 Google 风格的 docstring
+
+4. **技术债务管理**
+   - 不允许 TODO、FIXME、HACK 标记进入主分支
+   - 所有临时解决方案必须在合并前解决
+   - 定期进行代码审查和重构
+
+5. **测试要求**
+   - 测试覆盖率 >80%
+   - 所有公共 API 必须有测试
+   - 使用 TDD 方法开发
+   - 建立黄金主控测试基线
 
 ## 架构
 
